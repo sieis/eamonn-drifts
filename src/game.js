@@ -15,6 +15,10 @@
     keys[e.code] = true;
   });
   addEventListener('keyup', (e) => { keys[e.code] = false; });
+  canvas.addEventListener('pointerdown', () => {
+    window.focus();
+    if (game.state === 'title' || game.state === 'results') reset('countdown');
+  });
   addEventListener('blur', () => {
     for (const k in keys) keys[k] = false;
     if (game.state === 'race') game.paused = true;
@@ -394,7 +398,7 @@
         'R restart      Esc pause',
       ];
       lines.forEach((l, i) => text(l, vw / 2, vh / 2 + 15 + i * 26, 17, 'center'));
-      text('Press Enter to race', vw / 2, vh / 2 + 170, 22, 'center', PAL.car, 'italic');
+      text('Click or press Enter to race', vw / 2, vh / 2 + 170, 22, 'center', PAL.car, 'italic');
     }
     if (game.state === 'countdown') {
       const n = Math.ceil(race.countdown);
