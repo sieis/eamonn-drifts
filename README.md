@@ -97,4 +97,17 @@ Rough order. Each step starts only once the one before it feels right.
 
 ## Running locally
 
-Nothing to run yet. Instructions will land here with the first playable build.
+No build step. Open `index.html` in a browser, or serve the folder (`npx serve .`) and visit the page.
+
+Netlify deploys the repo root as-is (see `netlify.toml`).
+
+## Code map
+
+| File | What lives there |
+| --- | --- |
+| `src/config.js` | Every handling, drift, boost and surface value. Start tuning here. |
+| `src/track.js` | Track layout: centerline points, pad spots, pond, cottages, tree density |
+| `src/render.js` | Isometric projection, painted ground, trees, cottages, car, pads |
+| `src/game.js` | Input, car physics, laps, effects, HUD |
+
+`window.game` is exposed in the console for live poking (e.g. `TUNING.maxSpeed = 7`).
